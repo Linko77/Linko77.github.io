@@ -3,8 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Personal Site</title>
-<meta name="description" content="">
+<title>Yu-Han Tsai</title>
+<meta name="description" content="Personal site of Yu-Han Tsai — undergraduate at NYCU">
+<!-- link previews: crawlers don't run JS, so keep these in step with data/profile.json -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://linko77.github.io/">
+<meta property="og:title" content="Yu-Han Tsai">
+<meta property="og:description" content="Personal site of Yu-Han Tsai — undergraduate at NYCU">
+<meta property="og:image" content="https://linko77.github.io/images/profile.jpg">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +23,7 @@
     --bg:#ffffff;
     --ink:#111827;
     --muted:#6b7280;
-    --faint:#9ca3af;
+    --faint:#6b7280;
     --accent:#2563eb;
     --accent-soft:#eff6ff;
     --line:#e5e7eb;
@@ -82,7 +89,7 @@
   .links a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
 
   /* ---------- sections ---------- */
-  section{padding:0 0 32px}
+  section{padding:0 0 32px;scroll-margin-top:53px} /* 53px = sticky nav height */
   section>.wrap{border-top:1px solid var(--line);padding-top:32px}
   .eyebrow{
     font-size:11px;font-weight:600;
@@ -140,6 +147,7 @@
   /* ---------- footer ---------- */
   footer{padding:0 0 56px;color:var(--faint);font-size:13px}
   footer>.wrap{border-top:1px solid var(--line);padding-top:36px}
+  footer>.wrap:has(#footer-text:empty){border-top:none;padding-top:0}
   footer a{color:var(--muted)}
 
   /* ---------- responsive ---------- */
