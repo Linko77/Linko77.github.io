@@ -4,24 +4,11 @@
     "month": "May",
     "year": "2025",
     "tech": "Python",
-    "description": "NYCU 2025 Introduction to AI final project. This project explores the use of artificial intelligence to develop trading strategies for options and futures markets for stock by market data. We utilize fundamental data such as open, close, high, and low prices to build predictive models like Random Forest and LSTM for price forecasting. Additionally, we apply RL algorithms PPO to determine trading strategies.",
+    "description": "NYCU 2025 Introduction to AI final project. This project explores the use of artificial intelligence to develop trading strategies for options and futures markets using stock market data. We utilize price data such as open, close, high, and low prices to build predictive models like Random Forest and LSTM for price forecasting. Additionally, we apply the RL algorithm PPO to determine trading strategies.",
     "image": "images/projects/AI-Trading-Agent-on-Options-and-Futures.png",
     "thumb": "IMG",
     "links": [
       { "label": "Code",    "href": "https://github.com/Linko77/AI-Trading-Agent-on-Options-and-Futures/tree/main" }
-    ]
-  },
-  {
-    "title": "Upcoming project",
-    "month": "Mar",
-    "year": "2000",
-    "tech": "My Brain",
-    "description": "TBD",
-    "image": null,
-    "thumb": "TBD",
-    "links": [
-      { "label": "Code", "href": "#" },
-      { "label": "Demo", "href": "#" }
     ]
   }
 ]

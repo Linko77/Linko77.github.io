@@ -1,12 +1,5 @@
 [
   {
-    "month": "Jun",
-    "year": "2026",
-    "emoji": "🏅",
-    "tag": "Award",
-    "html": "Received the <a href=\"#\">Academic Excellence Award</a> for the spring semester (I hope it's true🥲)"
-  },
-  {
     "month": "May",
     "year": "2025",
     "emoji": "🎉",
@@ -32,7 +25,7 @@
     "year": "2025",
     "emoji": "🏅",
     "tag": "Award",
-    "html": "Received <a href=\"#\">Core Fundamental Course Award (核心基礎課程獎)</a> for Discrete Mathematics"
+    "html": "Received Core Fundamental Course Award (核心基礎課程獎) for Discrete Mathematics"
   },
       {
     "month": "Apr",
@@ -40,12 +33,5 @@
     "emoji": "💼",
     "tag": "Start",
     "html": "Joined <strong>NYCU Computational Photography Lab</strong> under <a href=\"https://yulunalexliu.github.io/\">Prof. Yu-Lun Liu</a>"
-  },
-      {
-    "month": "The",
-    "year": "end",
-    "emoji": "🥲",
-    "tag": "TBD",
-    "html": "114514 1919810"
   }
 ]
