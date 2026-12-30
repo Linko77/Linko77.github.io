@@ -5,13 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yu-Han Tsai</title>
 <meta name="description" content="Personal site of Yu-Han Tsai — undergraduate at NYCU">
-<!-- link previews: crawlers don't run JS, so keep these in step with data/profile.json -->
+<link rel="canonical" href="https://linko77.github.io/">
+<!-- link previews and search engines: many don't run JS, so keep these in step with data/profile.json -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://linko77.github.io/">
 <meta property="og:title" content="Yu-Han Tsai">
 <meta property="og:description" content="Personal site of Yu-Han Tsai — undergraduate at NYCU">
 <meta property="og:image" content="https://linko77.github.io/images/profile.jpg">
 <meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Yu-Han Tsai",
+    "url": "https://linko77.github.io/",
+    "image": "https://linko77.github.io/images/profile.jpg",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "National Yang Ming Chiao Tung University",
+      "url": "https://www.nycu.edu.tw/nycu/ch/index"
+    },
+    "sameAs": ["https://github.com/Linko77"]
+  }
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +47,26 @@
     --accent-soft:#eff6ff;
     --line:#e5e7eb;
     --card:#ffffff;
+    --nav-bg:rgba(255,255,255,.92);
+    --hover:#f1f5f9;
+    --on-accent:#ffffff;
     --maxw:960px;
+    color-scheme:light dark;
+  }
+  @media(prefers-color-scheme:dark){
+    :root{
+      --bg:#111317;
+      --ink:#e5e7eb;
+      --muted:#a1a7b3;
+      --faint:#8b93a1;
+      --accent:#7aa7ff;
+      --accent-soft:#1b2536;
+      --line:#2a2f3a;
+      --card:#111317;
+      --nav-bg:rgba(17,19,23,.92);
+      --hover:#1f242d;
+      --on-accent:#0b1220;
+    }
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -47,7 +85,7 @@
   /* ---------- nav ---------- */
   nav{
     position:sticky;top:0;z-index:10;
-    background:rgba(255,255,255,.92);
+    background:var(--nav-bg);
     backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line);
   }
@@ -104,8 +142,8 @@
     border:1px solid transparent;background:transparent;color:var(--muted);
     cursor:pointer;transition:.15s;
   }
-  .filter-btn:hover{background:#f1f5f9;color:var(--ink)}
-  .filter-btn.active{background:var(--accent);color:#fff}
+  .filter-btn:hover{background:var(--hover);color:var(--ink)}
+  .filter-btn.active{background:var(--accent);color:var(--on-accent)}
   .feed-scroll{max-height:320px;overflow-y:auto;padding-right:4px}
   .feed-scroll::-webkit-scrollbar{width:4px}
   .feed-scroll::-webkit-scrollbar-track{background:transparent}
@@ -131,7 +169,8 @@
   }
   .card:last-child{border-bottom:none}
   .card .thumb{flex:0 0 200px;width:200px;border-radius:6px}
-  .card img.thumb{height:auto;object-fit:cover}
+  .card a.thumb{cursor:zoom-in}
+  .card a.thumb img{display:block;width:100%;height:auto;border-radius:6px;background:#fff} /* white keeps transparent images readable in dark mode */
   .card div.thumb{
     height:130px;background:var(--accent-soft);
     display:flex;align-items:center;justify-content:center;
@@ -144,10 +183,25 @@
   .card .clinks{display:flex;gap:12px;flex-wrap:wrap}
   .card .clinks a{font-size:12px;font-weight:500}
 
+  /* ---------- enlarged image ---------- */
+  html:has(#lightbox[open]){overflow:hidden}
+  #lightbox{
+    margin:auto;border:none;border-radius:8px;background:#fff;
+    max-width:95vw;max-height:92vh;overflow:auto;cursor:zoom-out;
+  }
+  #lightbox::backdrop{background:rgba(0,0,0,.75)}
+  #lightbox img{display:block;max-width:95vw;max-height:92vh}
+  #lightbox button{
+    position:fixed;top:12px;right:12px;width:40px;height:40px;
+    border:none;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;
+    font-size:22px;line-height:1;cursor:pointer;
+  }
+
+  .load-error{font-size:14px;color:var(--muted)}
+
   /* ---------- footer ---------- */
   footer{padding:0 0 56px;color:var(--faint);font-size:13px}
   footer>.wrap{border-top:1px solid var(--line);padding-top:36px}
-  footer>.wrap:has(#footer-text:empty){border-top:none;padding-top:0}
   footer a{color:var(--muted)}
 
   /* ---------- responsive ---------- */
@@ -160,6 +214,7 @@
     .card{flex-direction:column;gap:12px}
     .card .thumb{width:100%;flex-basis:auto}
     .card div.thumb{height:160px}
+    #lightbox img{width:220vw;max-width:none;max-height:none} /* scroll sideways to read details */
   }
 
   /* load animation */
@@ -207,62 +262,74 @@
 <footer>
   <div class="wrap">
     <p id="footer-text"></p>
+    <p id="last-updated"></p>
   </div>
 </footer>
 
-<noscript><p style="text-align:center;padding:2rem;color:#6b6f76">JavaScript is required to load this page.</p></noscript>
+<dialog id="lightbox" aria-label="Enlarged image">
+  <img alt="">
+  <button type="button" aria-label="Close">&times;</button>
+</dialog>
+
+<noscript><p style="text-align:center;padding:2rem;color:var(--muted)">JavaScript is required to load this page.</p></noscript>
 
 <script>
 (async () => {
   const get = url => fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 
-  const [profile, news, papers, projects] = await Promise.all([
-    get('data/profile.json'),
-    get('data/news.json').catch(() => []),
-    get('data/papers.json').catch(() => []),
-    get('data/projects.json').catch(() => []),
-  ]);
+  const data = {};
+  await Promise.all(['profile', 'news', 'papers', 'projects'].map(async name => {
+    data[name] = await get(`data/${name}.json`).catch(err => err);
+  }));
+
+  // Draw one part of the page. If its data file is missing or wrong, show a message there and carry on.
+  const render = (name, targetId, draw) => {
+    try {
+      if (data[name] instanceof Error) throw data[name];
+      draw(data[name]);
+    } catch (err) {
+      console.error(`Could not show data/${name}.json:`, err);
+      document.getElementById(targetId).innerHTML =
+        '<p class="load-error">Could not load this section. Please try refreshing the page.</p>';
+      const section = document.getElementById(name);
+      if (section) section.style.display = '';
+    }
+  };
 
   const MONTHS = {Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
   const byDate = (a, b) => (+b.year * 12 + MONTHS[b.month]) - (+a.year * 12 + MONTHS[a.month]);
-  news.sort(byDate);
-  papers.sort(byDate);
-  projects.sort(byDate);
 
   // --- profile ---
-  document.title = profile.name;
-  document.querySelector('meta[name="description"]').content = profile.description || '';
-  document.getElementById('nav-name').textContent = profile.name;
-  //document.getElementById('footer-text').innerHTML =
-    //`&copy; ${new Date().getFullYear()} ${profile.name} &middot; Built as a static site, hosted on GitHub Pages.`;
+  document.getElementById('nav-name').textContent = document.title;
+  render('profile', 'hero', profile => {
+    document.title = profile.name;
+    document.querySelector('meta[name="description"]').content = profile.description || '';
+    document.getElementById('nav-name').textContent = profile.name;
+    //document.getElementById('footer-text').innerHTML =
+      //`&copy; ${new Date().getFullYear()} ${profile.name} &middot; Built as a static site, hosted on GitHub Pages.`;
 
-  const initials = profile.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
-  const photoHtml = profile.photo
-    ? `<img class="hero-photo" src="${profile.photo}" alt="${profile.name}"
-         onerror="this.outerHTML='<div class=\\'hero-photo hero-initials\\'>${initials}</div>'">`
-    : `<div class="hero-photo hero-initials">${initials}</div>`;
+    const initials = profile.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    const photoHtml = profile.photo
+      ? `<img class="hero-photo" src="${profile.photo}" alt="${profile.name}"
+           onerror="this.outerHTML='<div class=\\'hero-photo hero-initials\\'>${initials}</div>'">`
+      : `<div class="hero-photo hero-initials">${initials}</div>`;
 
-  document.getElementById('hero').innerHTML = `
-    <div>
-      <h1>${profile.name}</h1>
-      <p class="role">${profile.role} &middot; <strong>${profile.university}</strong></p>
-      ${profile.bio.map(p => `<p class="bio">${p}</p>`).join('')}
-      <div class="links">
-        ${profile.links.map(l => `<a href="${l.href}">${l.label}</a>`).join('')}
+    document.getElementById('hero').innerHTML = `
+      <div>
+        <h1>${profile.name}</h1>
+        <p class="role">${profile.role} &middot; <strong>${profile.university}</strong></p>
+        ${profile.bio.map(p => `<p class="bio">${p}</p>`).join('')}
+        <div class="links">
+          ${profile.links.map(l => `<a href="${l.href}">${l.label}</a>`).join('')}
+        </div>
       </div>
-    </div>
-    ${photoHtml}`;
-
-  // --- build nav from available sections ---
-  const navSections = [];
-  if (news.length)     navSections.push({ href: '#news',     label: 'News' });
-  if (papers.length)   navSections.push({ href: '#papers',   label: 'Papers' });
-  if (projects.length) navSections.push({ href: '#projects', label: 'Projects' });
-  document.getElementById('nav-links').innerHTML =
-    navSections.map(s => `<li><a href="${s.href}">${s.label}</a></li>`).join('');
+      ${photoHtml}`;
+  });
 
   // --- news ---
-  if (news.length) {
+  render('news', 'news-feed', news => {
+    news.sort(byDate);
+    if (!news.length) return;
     const tagEmoji = {};
     news.forEach(e => { if (!tagEmoji[e.tag]) tagEmoji[e.tag] = e.emoji; });
     const types = ['All', ...new Set(news.map(e => e.tag))];
@@ -294,10 +361,12 @@
     });
 
     document.getElementById('news').style.display = '';
-  }
+  });
 
   // --- papers ---
-  if (papers.length) {
+  render('papers', 'papers-list', papers => {
+    papers.sort(byDate);
+    if (!papers.length) return;
     document.getElementById('papers-list').innerHTML = papers.map(p => `
       <div class="paper">
         <h3>${p.title}</h3>
@@ -308,14 +377,16 @@
         </div>
       </div>`).join('');
     document.getElementById('papers').style.display = '';
-  }
+  });
 
   // --- projects ---
-  if (projects.length) {
+  render('projects', 'projects-cards', projects => {
+    projects.sort(byDate);
+    if (!projects.length) return;
     document.getElementById('projects-cards').innerHTML = projects.map(p => `
       <div class="card">
         ${p.image
-          ? `<img class="thumb" src="${p.image}" alt="${p.title}">`
+          ? `<a class="thumb" href="${p.image}" title="Click to enlarge"><img src="${p.image}" alt="${p.title}"></a>`
           : `<div class="thumb">${p.thumb || 'IMG'}</div>`}
         <div class="card-body">
           <h3>${p.title}</h3>
@@ -327,7 +398,47 @@
         </div>
       </div>`).join('');
     document.getElementById('projects').style.display = '';
-  }
+
+    // Click an image to enlarge it; click anywhere or press Esc to close.
+    const lightbox = document.getElementById('lightbox');
+    lightbox.addEventListener('click', () => lightbox.close());
+    document.querySelectorAll('a.thumb').forEach(a => {
+      a.addEventListener('click', e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return; // let the browser open a new tab or window
+        e.preventDefault();
+        const img = lightbox.querySelector('img');
+        img.src = a.href;
+        img.alt = a.querySelector('img').alt;
+        lightbox.showModal();
+      });
+    });
+  });
+
+  // --- build nav from the sections on show ---
+  const navSections = [
+    { id: 'news',     label: 'News' },
+    { id: 'papers',   label: 'Papers' },
+    { id: 'projects', label: 'Projects' },
+  ].filter(s => document.getElementById(s.id).style.display !== 'none');
+  document.getElementById('nav-links').innerHTML =
+    navSections.map(s => `<li><a href="#${s.id}">${s.label}</a></li>`).join('');
+
+  // --- last updated: GitHub Pages sends the time of the latest deploy ---
+  document.getElementById('last-updated').textContent = 'Last updated: ' +
+    new Date(document.lastModified).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+  // --- open other sites and PDFs in a new tab ---
+  document.querySelectorAll('a[href]').forEach(a => {
+    if (!a.protocol.startsWith('http')) return; // mailto:
+    if (a.host !== location.host || a.pathname.toLowerCase().endsWith('.pdf')) {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+  });
+
+  // --- links like /#projects: the section did not exist yet when the browser looked for it ---
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (target) target.scrollIntoView({ behavior: 'instant' });
 })();
 </script>
 </body>
